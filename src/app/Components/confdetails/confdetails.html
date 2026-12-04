@@ -22,6 +22,11 @@
     >
       S'inscrire
     </button>
+
+    <!-- Figure 3 : lien vers la route enfant -->
+    <a class="btn-inscrire" [routerLink]="['/conferences/inscription', c.id, c.title]">
+      s'inscrire
+    </a>
   } @else {
     <p class="placeholder">Sélectionnez une conférence dans la liste pour voir ses détails.</p>
   }

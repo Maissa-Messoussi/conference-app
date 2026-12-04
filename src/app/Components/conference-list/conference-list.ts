@@ -1,13 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Conference } from '../../models/conference';
 import { Confdetails } from '../confdetails/confdetails';
 import { ConferenceService } from '../../services/conference-service';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, Confdetails],
+  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, Confdetails, RouterLink, RouterOutlet],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })

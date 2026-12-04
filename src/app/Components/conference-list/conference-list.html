@@ -23,6 +23,7 @@
               <p><strong>Places restantes :</strong> {{ item.maxParticipants - item.nbParticipants }}</p>
               <button
                 class="btn"
+                [routerLink]="['/inscription', item.id, item.title]"
                 [ngClass]="{
                   'btn-available': item.maxParticipants - item.nbParticipants >= 10,
                   'btn-low': item.maxParticipants - item.nbParticipants > 0 && item.maxParticipants - item.nbParticipants < 10,
@@ -42,6 +43,9 @@
         [conference]="selectedConference()"
         (registered)="onChildRegistered($event)"
       />
+
+      <!-- Figure 3 : emplacement de la route enfant -->
+      <router-outlet />
     }
   </div>
 </section>

@@ -57,3 +57,15 @@
   font-style: italic;
   margin: 0;
 }
+
+.btn-inscrire {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  text-decoration: none;
+}
