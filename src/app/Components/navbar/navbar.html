@@ -1,7 +1,10 @@
 <nav class="navbar">
-  @for (link of links(); track link) {
-    <a [class.active]="activeLink() === link" (click)="setActive(link)">
-      {{ link }}
+  @for (item of links(); track item.name) {
+    <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      {{ item.name }}
+      @if (item.name == 'Conférences') {
+        <span class="badge">{{ service.conferences().length }}</span>
+      }
     </a>
   }
 </nav>

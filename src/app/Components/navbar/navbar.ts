@@ -1,16 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ConferenceService } from '../../services/conference-service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  links = signal(['Accueil','Profil', 'Conférences', 'Amis', 'Notifications', 'Admin']);
-  activeLink = signal('Accueil');
+  service = inject(ConferenceService);
 
-  setActive(link: string): void {
-    this.activeLink.set(link);
-  }
+  links = signal([
+    { name: 'Accueil', path: '/' },
+    { name: 'Profil', path: '/profil' },
+    { name: 'Conférences', path: '/conferences' },
+    { name: 'Amis', path: '/amis' },
+    { name: 'Notifications', path: '/notifications' },
+  ]);
 }
